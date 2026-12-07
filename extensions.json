@@ -9,13 +9,13 @@
       "id": "zapgoals",
       "repo": "https://github.com/bitkarrot/zapgoals",
       "name": "ZapGoals",
-      "version": "0.1.14",
+      "version": "0.1.15",
       "min_lnbits_version": "1.5.0",
       "short_description": "Create shareable Lightning and Nostr zap funding goals",
       "icon": "https://raw.githubusercontent.com/bitkarrot/zapgoals/main/static/image/zapgoals.svg",
       "details_link": "https://raw.githubusercontent.com/bitkarrot/zapgoals/main/config.json",
-      "archive": "https://github.com/bitkarrot/zapgoals/archive/refs/tags/v0.1.14.zip",
-      "hash": "28da13ed5e955b5b45ee8650153adb5e7315adcd4e29407bd5a006bc5b80e5a3"
+      "archive": "https://github.com/bitkarrot/zapgoals/archive/refs/tags/v0.1.15.zip",
+      "hash": "96108d3dac50532b7a54a4d78b3ce77963d31ab6345fc6b773f3d1ab92e9cd60"
     }
   ]
 }
