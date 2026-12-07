@@ -293,10 +293,14 @@ async def api_lnurl_callback(
         None, description="Optional LNURL-pay comment, up to 280 characters."
     ),
     nostr: str | None = Query(
-        None, description="Optional JSON-encoded NIP-57 kind 9734 zap request."
+        None,
+        max_length=16384,
+        description="Optional JSON-encoded NIP-57 kind 9734 zap request.",
     ),
     lnurl: str | None = Query(
-        None, description="Optional bech32 LNURL associated with the zap request."
+        None,
+        max_length=2048,
+        description="Optional bech32 LNURL associated with the zap request.",
     ),
 ):
     goal = await get_goal(goal_id)
@@ -309,6 +313,11 @@ async def api_lnurl_callback(
     if len(comment or "") > COMMENT_ALLOWED:
         return LnurlErrorResponse(
             reason=f"Comment exceeds {COMMENT_ALLOWED} characters"
+        )
+    if not _invoice_limiter.allow(_rate_limit_key(request, goal_id)):
+        return LnurlErrorResponse(
+            reason="Rate limit exceeded; please wait a minute before requesting "
+            "another invoice"
         )
 
     source = "lnurl"
@@ -331,11 +340,6 @@ async def api_lnurl_callback(
         extra.update({"nostr": nostr, "nostr_relays": relays})
         if lnurl:
             extra["lnurl"] = lnurl
-    if not _invoice_limiter.allow(_rate_limit_key(request, goal_id)):
-        return LnurlErrorResponse(
-            reason="Rate limit exceeded; please wait a minute before requesting "
-            "another invoice"
-        )
     try:
         invoice = await create_goal_invoice(
             goal,
